@@ -1,0 +1,51 @@
+2026-12-07 08:15:02.114  INFO 14820 --- [           main] c.e.app.Application                      : Starting Application v2.4.1 using Java 21.0.2 on srv-prod-01
+2026-12-07 08:15:04.892  INFO 14820 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2026-12-07 08:15:06.310  INFO 14820 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-07 08:15:06.745  INFO 14820 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-07 08:15:07.002  INFO 14820 --- [           main] c.e.app.Application                      : Started Application in 5.21 seconds (JVM running for 5.89)
+2026-12-07 08:16:12.401  INFO 14820 --- [nio-8080-exec-1] c.e.app.controller.UserController        : GET /api/v1/users/9482 - Fetching user profile
+2026-12-07 08:16:12.489 ERROR 14820 --- [nio-8080-exec-1] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.lang.NullPointerException: Cannot invoke "com.example.app.model.Address.getCity()" because the return value of "com.example.app.model.User.getAddress()" is null] with root cause
+
+java.lang.NullPointerException: Cannot invoke "com.example.app.model.Address.getCity()" because the return value of "com.example.app.model.User.getAddress()" is null
+	at com.example.app.service.UserService.formatUserLocation(UserService.java:84)
+	at com.example.app.controller.UserController.getUserProfile(UserController.java:42)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:255)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+
+2026-12-07 08:18:45.120  WARN 14820 --- [nio-8080-exec-4] c.e.app.security.JwtTokenFilter          : Expired JWT token received from IP 192.168.1.45
+2026-12-07 08:21:03.778  INFO 14820 --- [nio-8080-exec-7] c.e.app.controller.OrderController       : POST /api/v1/orders - Processing batch items
+2026-12-07 08:21:03.812 ERROR 14820 --- [nio-8080-exec-7] c.e.app.service.OrderService             : Failed to parse item quantity from payload
+
+java.lang.NumberFormatException: For input string: "N/A"
+	at java.base/java.lang.NumberFormatException.forInputString(NumberFormatException.java:67)
+	at java.base/java.lang.Integer.parseInt(Integer.java:662)
+	at java.base/java.lang.Integer.parseInt(Integer.java:778)
+	at com.example.app.service.OrderService.calculateTotals(OrderService.java:119)
+	at com.example.app.controller.OrderController.createOrder(OrderController.java:55)
+
+2026-12-07 08:25:19.004 ERROR 14820 --- [   scheduling-1] c.e.app.tasks.ReportScheduler            : Error generating daily sales report
+
+java.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 5
+	at com.example.app.util.CsvExporter.mapColumns(CsvExporter.java:63)
+	at com.example.app.tasks.ReportScheduler.generateDailyReport(ReportScheduler.java:38)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.base/java.util.concurrent.FutureTask.runAndReset(FutureTask.java:358)
+
+2026-12-07 08:30:00.512  WARN 14820 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=48s120ms).
+2026-12-07 08:30:05.930 ERROR 14820 --- [nio-8080-exec-9] o.h.engine.jdbc.spi.SqlExceptionHelper   : Connection is not available, request timed out after 30000ms.
+2026-12-07 08:30:05.934 ERROR 14820 --- [nio-8080-exec-9] c.e.app.service.PaymentService           : Database transaction aborted for transactionId=TX-99812
+
+org.springframework.transaction.CannotCreateTransactionException: Could not open JPA EntityManager for transaction
+	at org.springframework.orm.jpa.JpaTransactionManager.doBegin(JpaTransactionManager.java:466)
+	at org.springframework.transaction.support.AbstractPlatformTransactionManager.startTransaction(AbstractPlatformTransactionManager.java:531)
+	at com.example.app.service.PaymentService.processPayment(PaymentService.java:71)
+Caused by: java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 30000ms.
+	at com.zaxxer.hikari.pool.HikariPool.createTimeoutException(HikariPool.java:696)
+	at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:197)
+	at org.springframework.orm.jpa.JpaTransactionManager.doBegin(JpaTransactionManager.java:422)
+	... 2 more

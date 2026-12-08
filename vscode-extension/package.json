@@ -1,0 +1,69 @@
+{
+    "name": "log-audio-summary",
+    "displayName": "Log Audio Summary",
+    "description": "Resume logs de Java/Spring Boot para escuchar por audio",
+    "version": "0.3.0",
+    "engines": {
+        "vscode": "^1.85.0"
+    },
+    "activationEvents": [],
+    "main": "./extension.js",
+    "contributes": {
+        "commands": [
+            {
+                "command": "logAudioSummary.summarizeActiveFile",
+                "title": "Log Audio: Resumir archivo de log actual"
+            },
+            {
+                "command": "logAudioSummary.summarizeSelection",
+                "title": "Log Audio: Resumir selección actual"
+            },
+            {
+                "command": "logAudioSummary.summarizeClipboard",
+                "title": "Log Audio: Resumir portapapeles"
+            }
+        ],
+        "keybindings": [
+            {
+                "command": "logAudioSummary.summarizeActiveFile",
+                "key": "ctrl+alt+l",
+                "mac": "cmd+alt+l"
+            },
+            {
+                "command": "logAudioSummary.summarizeSelection",
+                "key": "ctrl+alt+s",
+                "mac": "cmd+alt+s"
+            },
+            {
+                "command": "logAudioSummary.summarizeClipboard",
+                "key": "ctrl+alt+c",
+                "mac": "cmd+alt+c"
+            }
+        ],
+        "configuration": {
+            "title": "Log Audio Summary",
+            "properties": {
+                "logAudioSummary.jarPath": {
+                    "type": "string",
+                    "default": "/Users/marcosanchez/Desktop/log-audio-mvp/target/log-audio-mvp-0.0.1-SNAPSHOT.jar",
+                    "description": "Ruta al JAR ejecutable del resumidor de logs"
+                },
+                "logAudioSummary.basePackage": {
+                    "type": "string",
+                    "default": "com.example.app",
+                    "description": "Paquete base de tu aplicación para ubicar errores propios"
+                },
+                "logAudioSummary.onlyErrors": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Leer solo errores en vez del resumen completo"
+                },
+                "logAudioSummary.voice": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Nombre de la voz de macOS (ej. Jorge, Juan, Paulina). Vacío usa la voz por defecto."
+                }
+            }
+        }
+    }
+}
